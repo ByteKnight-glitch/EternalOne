@@ -1,9 +1,12 @@
+FSTAB="$WORK_DIR/vendor/etc/fstab.exynos9820"
+[ -f "$WORK_DIR/vendor/etc/fstab.exynos9825" ] && FSTAB="$WORK_DIR/vendor/etc/fstab.exynos9825"
+
 LOG "- Disabling encryption"
-LINE=$(sed -n "/^\/dev\/block\/by-name\/userdata/=" "$WORK_DIR/vendor/etc/fstab.exynos9820")
-sed -i "${LINE}s/,fileencryption=ice//g" "$WORK_DIR/vendor/etc/fstab.exynos9820"
+LINE=$(sed -n "/^\/dev\/block\/by-name\/userdata/=" "$FSTAB")
+sed -i "${LINE}s/,fileencryption=ice//g" "$FSTAB"
 
 # ODE
-sed -i -e "/ODE/d" -e "/keydata/d" -e "/keyrefuge/d" "$WORK_DIR/vendor/etc/fstab.exynos9820"
+sed -i -e "/ODE/d" -e "/keydata/d" -e "/keyrefuge/d" "$FSTAB"
 
 LOG_STEP_IN "- Enabling updateable APEX images"
 SET_PROP "vendor" "ro.apex.updatable" "true"
@@ -20,7 +23,7 @@ LOG_STEP_OUT
 LOG_STEP_IN "- Setting /data to F2FS"
 FROM="noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic"
 TO="noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678"
-sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$WORK_DIR/vendor/etc/fstab.exynos9820"
+sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$FSTAB"
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Disabling A2DP Offload"

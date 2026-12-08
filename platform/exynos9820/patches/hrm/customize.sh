@@ -1,4 +1,4 @@
-if [[ "$TARGET_CODENAME" != "beyond0lte" && "$TARGET_CODENAME" != "beyondx" ]]; then
+if [[ "$TARGET_CODENAME" != "beyond0lte" && "$TARGET_CODENAME" != "beyondx" && "$TARGET_CODENAME" != "d2s" ]]; then
     LOG_STEP_IN "- Adding stock HRM blobs"
     BLOBS_LIST="
     system/etc/permissions/privapp-permissions-com.sec.android.service.health.xml
