@@ -194,3 +194,4 @@
 /vendor/lib64/vendor\.samsung\.hardware\.vibrator-V5-ndk_platform\.so u:object_r:vendor_file:s0
 /vendor/lib64/vendor\.samsung\.hardware\.wifi\.supplicant@3\.0\.so u:object_r:vendor_file:s0
 /vendor/lib64/vendor\.samsung\.hardware\.wifi\.supplicant@3\.1\.so u:object_r:vendor_file:s0
+/vendor/etc/fstab\.exynos9820 u:object_r:vendor_configs_file:s0
