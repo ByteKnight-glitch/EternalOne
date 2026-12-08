@@ -1,17 +1,5 @@
-From 19f9403a47ce13648e70961ebcb05c9045eba097 Mon Sep 17 00:00:00 2001
-From: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
-Date: Sat, 21 Jun 2025 20:37:20 +0200
-Subject: [PATCH] Nuke Knox HDM version
-
-Signed-off-by: Ocin4ever <85343782+Ocin4ever@users.noreply.github.com>
----
- .../samsung/android/knox/hdm/HdmManager.smali | 37 +------------------
- 1 file changed, 2 insertions(+), 35 deletions(-)
-
-diff --git a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
-index 4cbbc66e..704cecba 100644
---- a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
-+++ b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali
+--- a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628799807 -0300
++++ b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628835107 -0300
 @@ -35,7 +35,7 @@
  .end method
  
@@ -25,7 +13,7 @@ index 4cbbc66e..704cecba 100644
  
      invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
  
--    const-string/jumbo v0, "ro.vendor.hdm.hdm_supported_subsystem"
+-    const-string v0, "ro.vendor.hdm.hdm_supported_subsystem"
 -
 -    const-string v1, "none"
 -
@@ -63,6 +51,3 @@ index 4cbbc66e..704cecba 100644
  
      return-object v0
  .end method
--- 
-2.49.1
-
