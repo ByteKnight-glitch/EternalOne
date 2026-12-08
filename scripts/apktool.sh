@@ -53,6 +53,11 @@ BUILD()
         local DEX_API_LEVEL
         local DEX_FILENAME
 
+        if [[ "$OUTPUT_PATH" == */framework.jar ]] && [ -d "$OUTPUT_PATH/smali_classes3/android/print" ]; then
+            mkdir -p "$OUTPUT_PATH/smali_classes7/android"
+            mv "$OUTPUT_PATH/smali_classes3/android/print" "$OUTPUT_PATH/smali_classes7/android/print"
+        fi
+
         while IFS= read -r d; do
             DEX_API_LEVEL="$(cat "$OUTPUT_PATH/dex_api_version" 2> /dev/null)"
 
