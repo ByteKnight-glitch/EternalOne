@@ -57,3 +57,7 @@ ADD_TO_WORK_DIR "p3sxxx" "vendor" "bin/hw/vendor.samsung.hardware.light-service"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/android.hardware.light-V1-ndk_platform.so"
 ADD_TO_WORK_DIR "p3sxxx" "vendor" "lib64/vendor.samsung.hardware.light-V1-ndk_platform.so"
 LOG_STEP_OUT
+
+if [ -f "$WORK_DIR/vendor/etc/init/teegris_v3.rc" ]; then
+    sed -i 's/^[[:space:]]*wait_for_prop vendor\.tz/    # wait_for_prop vendor.tz/g' "$WORK_DIR/vendor/etc/init/teegris_v3.rc"
+fi
