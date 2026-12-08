@@ -195,3 +195,5 @@
 /vendor/lib64/vendor\.samsung\.hardware\.wifi\.supplicant@3\.0\.so u:object_r:vendor_file:s0
 /vendor/lib64/vendor\.samsung\.hardware\.wifi\.supplicant@3\.1\.so u:object_r:vendor_file:s0
 /vendor/etc/fstab\.exynos9820 u:object_r:vendor_configs_file:s0
+/vendor/lib64/libteecl\.so u:object_r:same_process_hal_file:s0
+/vendor/lib/libteecl\.so u:object_r:same_process_hal_file:s0
