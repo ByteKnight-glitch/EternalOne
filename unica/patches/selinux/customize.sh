@@ -78,3 +78,16 @@ for e in $ENTRIES; do
         fi
     fi
 done
+
+# Deduplicate exact-match ro.telephony.sim_slots.count in One UI 8.5 plat_property_contexts
+if [ -f "$WORK_DIR/system/system/etc/selinux/plat_property_contexts" ]; then
+    awk '!seen[$0]++ || $1 != "ro.telephony.sim_slots.count"' \
+        "$WORK_DIR/system/system/etc/selinux/plat_property_contexts" > "$WORK_DIR/system/system/etc/selinux/plat_property_contexts.tmp"
+    mv -f "$WORK_DIR/system/system/etc/selinux/plat_property_contexts.tmp" \
+        "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
+fi
+
+# Strip malformed context-only lines in vendor_property_contexts
+if [ -f "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts" ]; then
+    sed -i '/^[[:space:]]*u:object_r:/d' "$WORK_DIR/vendor/etc/selinux/vendor_property_contexts"
+fi
