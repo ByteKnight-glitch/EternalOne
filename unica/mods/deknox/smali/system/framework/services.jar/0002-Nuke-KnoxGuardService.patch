@@ -1,18 +1,6 @@
-From f13d54b3964226dbc8e4d01af9b399b7d6851bc2 Mon Sep 17 00:00:00 2001
-From: Louis Poier <lpoier7@proton.me>
-Date: Sat, 21 Jun 2025 20:18:35 +0200
-Subject: [PATCH] Nuke KnoxGuardService
-
-Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
----
- smali/com/android/server/SystemServer.smali | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/smali/com/android/server/SystemServer.smali b/smali/com/android/server/SystemServer.smali
-index 32f3cb63..abc3482b 100644
---- a/smali/com/android/server/SystemServer.smali
-+++ b/smali/com/android/server/SystemServer.smali
-@@ -9867,11 +9867,7 @@
+--- a/smali/com/android/server/SystemServer.smali	2026-12-08 07:20:02.915988253 -0300
++++ b/smali/com/android/server/SystemServer.smali	2026-12-08 07:20:02.916746053 -0300
+@@ -10092,11 +10092,7 @@
  
      invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
  
@@ -20,11 +8,8 @@ index 32f3cb63..abc3482b 100644
 -
 -    move-result v0
 -
--    if-nez v0, :cond_3b
-+    goto :cond_3b
+-    if-nez v0, :cond_3a
++    goto :cond_3a
  
      const-string/jumbo v0, "StartKnoxGuard"
  
--- 
-2.49.1
-
