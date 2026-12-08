@@ -61,3 +61,9 @@ LOG_STEP_OUT
 if [ -f "$WORK_DIR/vendor/etc/init/teegris_v3.rc" ]; then
     sed -i 's/^[[:space:]]*wait_for_prop vendor\.tz/    # wait_for_prop vendor.tz/g' "$WORK_DIR/vendor/etc/init/teegris_v3.rc"
 fi
+
+LOG "- Updating libteecl.so and ueventd.rc for /dev/tziwshmem"
+ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "vendor" "lib64/libteecl.so" 0 0 644 "u:object_r:same_process_hal_file:s0"
+if [ -f "$WORK_DIR/vendor/ueventd.rc" ] && ! grep -q "/dev/tziwshmem" "$WORK_DIR/vendor/ueventd.rc"; then
+    sed -i '/\/dev\/tziwsock/a /dev/tziwshmem              0666   system     system' "$WORK_DIR/vendor/ueventd.rc"
+fi
