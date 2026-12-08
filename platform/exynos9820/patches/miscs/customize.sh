@@ -24,6 +24,12 @@ LOG_STEP_IN "- Setting /data to F2FS"
 FROM="noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic"
 TO="noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678"
 sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$FSTAB"
+if [[ "$FSTAB" == *"fstab.exynos9825" ]]; then
+    sed -i 's|/dev/block/by-name/|/dev/block/platform/13d60000.ufs/by-name/|g' "$FSTAB"
+    if [ -f "$WORK_DIR/vendor/etc/init/init.exynos9825.rc" ] && ! grep -q " /dev/block/by-name$" "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"; then
+        sed -i '/symlink \/dev\/block\/platform\/13d60000.ufs\/by-name\/persistent/a \    symlink /dev/block/platform/13d60000.ufs/by-name /dev/block/by-name' "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"
+    fi
+fi
 LOG_STEP_OUT
 
 LOG_STEP_IN "- Disabling A2DP Offload"
