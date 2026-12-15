@@ -25,6 +25,12 @@ FROM="noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered
 TO="noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678"
 sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$FSTAB"
 if [[ "$FSTAB" == *"fstab.exynos9825" ]]; then
+    # Note 10+ (exynos9825) uses GNSS 2.1 HAL instead of 2.0
+    if [ -f "$WORK_DIR/vendor/etc/vintf/manifest.xml" ]; then
+        sed -i 's/@2\.0::IGnss\/default/@2.1::IGnss\/default/g; s/@2\.0::ISehGnss\/default/@2.1::ISehGnss\/default/g' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
+        sed -i '/<name>android\.hardware\.gnss<\/name>/,/<\/hal>/ s/<version>2\.0<\/version>/<version>2.1<\/version>/' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
+        sed -i '/<name>vendor\.samsung\.hardware\.gnss<\/name>/,/<\/hal>/ s/<version>2\.0<\/version>/<version>2.1<\/version>/' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
+    fi
     # Replace stock Android 12 exynos9825 HWC/gralloc with matching exynos9820 blobs
     for lib in hwcomposer gralloc; do
         cp -f "$WORK_DIR/vendor/lib/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib/hw/${lib}.exynos9825.so"
