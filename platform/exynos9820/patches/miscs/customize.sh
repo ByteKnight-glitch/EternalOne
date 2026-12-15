@@ -25,6 +25,11 @@ FROM="noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered
 TO="noatime,nosuid,nodev,discard,usrquota,grpquota,fsync_mode=nobarrier,reserve_root=32768,resgid=5678"
 sed -i -e "${LINE}s/ext4/f2fs/g" -e "${LINE}s/$FROM/$TO/g" "$FSTAB"
 if [[ "$FSTAB" == *"fstab.exynos9825" ]]; then
+    # Replace stock Android 12 exynos9825 HWC/gralloc with matching exynos9820 blobs
+    for lib in hwcomposer gralloc; do
+        cp -f "$WORK_DIR/vendor/lib/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib/hw/${lib}.exynos9825.so"
+        cp -f "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9825.so"
+    done
     sed -i 's|/dev/block/by-name/|/dev/block/platform/13d60000.ufs/by-name/|g' "$FSTAB"
     if [ -f "$WORK_DIR/vendor/etc/init/init.exynos9825.rc" ] && ! grep -q " /dev/block/by-name$" "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"; then
         sed -i '/symlink \/dev\/block\/platform\/13d60000.ufs\/by-name\/persistent/a \    symlink /dev/block/platform/13d60000.ufs/by-name /dev/block/by-name' "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"
