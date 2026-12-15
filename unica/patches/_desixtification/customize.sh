@@ -5,7 +5,6 @@ if [[ $TARGET_SINGLE_SYSTEM_IMAGE == "qssi" || $TARGET_SINGLE_SYSTEM_IMAGE == "e
     ADD_TO_WORK_DIR "r11sxxx" "system" "system/lib" 0 0 644
 
     BLOBS_LIST="
-    system/apex/com.android.i18n.apex
     system/apex/com.android.runtime.apex
     system/apex/com.google.android.tzdata6.apex
     system/bin/bootstrap/linker
