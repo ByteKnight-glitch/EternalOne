@@ -132,3 +132,8 @@ fi
 HEX_PATCH "$WORK_DIR/system/system/lib64/libbluetooth_jni.so" \
     "289765394805003736008052" "289765392a00001436008052"
 
+
+# Devices without a /metadata partition need a writable tmpfs for aconfigd
+if [ -f "$WORK_DIR/system/system/etc/init/aconfigd.rc" ] && ! grep -q "mount tmpfs tmpfs /metadata" "$WORK_DIR/system/system/etc/init/aconfigd.rc"; then
+    sed -i '/^on early-init$/a\    mount tmpfs tmpfs /metadata nodev noexec nosuid mode=0755,uid=0,gid=1000\n    restorecon /metadata' "$WORK_DIR/system/system/etc/init/aconfigd.rc"
+fi
