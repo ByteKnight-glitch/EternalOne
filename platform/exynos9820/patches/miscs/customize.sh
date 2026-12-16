@@ -164,3 +164,25 @@ SET_METADATA "vendor" "lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u
 # Disable RKP-only mode from One UI 8.5 product/etc/build.prop so keystore2
 # falls back to Keymaster 4.0 attestation instead of failing with HARDWARE_TYPE_UNAVAILABLE.
 SET_PROP "product" "remote_provisioning.tee.rkp_only" "0"
+
+# Spoof device identity to Galaxy S24 Ultra (SM-S928B / e3q / e3qxxx)
+SET_PROP "system" "ro.product.model" "SM-S928B"
+SET_PROP "system" "ro.product.system.model" "SM-S928B"
+SET_PROP "system" "ro.product.vendor.model" "SM-S928B"
+SET_PROP "system" "ro.product.device" "e3q"
+SET_PROP "system" "ro.product.name" "e3qxxx"
+SET_PROP "system" "ro.product.device_for_attestation" "e3q"
+SET_PROP "system" "ro.product.name_for_attestation" "e3qxxx"
+SET_PROP "system" "ro.product.model_for_attestation" "SM-S928B"
+SET_PROP "system" "ro.build.fingerprint" "samsung/e3qxxx/e3q:16/BP4A.251205.006/S928BXXS4CYK9:user/release-keys"
+SET_PROP "system" "persist.sys.iss.flag_altermodel" "1"
+SET_PROP "system" "persist.sys.iss.altermodel" "SM-S928B"
+SET_PROP "product" "ro.product.product.model" "SM-S928B"
+SET_PROP "product" "ro.product.product.name" "e3qxxx"
+SET_PROP "product" "ro.product.product.device" "e3q"
+SET_PROP "system_ext" "ro.product.system_ext.model" "SM-S928B"
+SET_PROP "system_ext" "ro.product.system_ext.name" "e3qxxx"
+SET_PROP "system_ext" "ro.product.system_ext.device" "e3q"
+SET_PROP "odm" "ro.product.odm.model" "SM-S928B"
+SET_PROP "odm" "ro.product.odm.name" "e3qxxx"
+SET_PROP "odm" "ro.product.odm.device" "e3q"
