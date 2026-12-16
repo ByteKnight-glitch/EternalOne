@@ -159,3 +159,8 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsecfr_model.so" 0 0
 
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:vendor_file:s0"
 SET_METADATA "vendor" "lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:vendor_file:s0"
+
+# Exynos 9820/9825 uses Keymaster 4.0 (no IRemotelyProvisionedComponent / RKPD).
+# Disable RKP-only mode from One UI 8.5 product/etc/build.prop so keystore2
+# falls back to Keymaster 4.0 attestation instead of failing with HARDWARE_TYPE_UNAVAILABLE.
+SET_PROP "product" "remote_provisioning.tee.rkp_only" "0"
