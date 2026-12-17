@@ -186,3 +186,7 @@ SET_PROP "system_ext" "ro.product.system_ext.device" "e3q"
 SET_PROP "odm" "ro.product.odm.model" "SM-S928B"
 SET_PROP "odm" "ro.product.odm.name" "e3qxxx"
 SET_PROP "odm" "ro.product.odm.device" "e3q"
+
+# Fix Samsung One UI 8.5 ACodec::reconfigEncoder4OtherApps FORTIFY crash (fread 512 into 255-byte buffer)
+HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
+    "e04300912100805202408052e30314aae41f8052" "e043009121008052c21f8052e30314aae41f8052"
