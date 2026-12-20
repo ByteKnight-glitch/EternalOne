@@ -1,6 +1,6 @@
---- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali	2026-12-08 07:34:44.622453107 -0300
-+++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali	2026-12-08 07:34:44.622562807 -0300
-@@ -158,7 +158,7 @@
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali	2026-12-20 19:13:59.972626802 -0300
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/configure/WifiApConfigureSecurityDropDownController.smali	2026-12-20 19:13:59.972689502 -0300
+@@ -221,7 +221,7 @@
  
      if-eqz p1, :cond_0
  
@@ -9,16 +9,16 @@
  
      invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -168,7 +168,7 @@
+@@ -231,7 +231,7 @@
  
      move-result-object p1
  
--    const v0, 0x7f0301e9
-+    const v0, 0x7f0301ea
+-    const v0, 0x7f0301f7
++    const v0, 0x7f0301f8
  
      invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
  
-@@ -179,7 +179,7 @@
+@@ -242,7 +242,7 @@
      goto :goto_0
  
      :cond_0
@@ -27,16 +27,16 @@
  
      invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -189,7 +189,7 @@
+@@ -252,7 +252,7 @@
  
      move-result-object p1
  
--    const v0, 0x7f0301f5
-+    const v0, 0x7f0301fd
+-    const v0, 0x7f030203
++    const v0, 0x7f03020b
  
      invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
  
-@@ -200,7 +200,7 @@
+@@ -263,7 +263,7 @@
      goto :goto_0
  
      :cond_1
@@ -45,12 +45,12 @@
  
      invoke-static {v0, p1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
  
-@@ -210,7 +210,7 @@
+@@ -273,7 +273,7 @@
  
      move-result-object p1
  
--    const v0, 0x7f0301f4
-+    const v0, 0x7f0301f7
+-    const v0, 0x7f030202
++    const v0, 0x7f030205
  
      invoke-virtual {p1, v0}, Landroid/content/res/Resources;->getStringArray(I)[Ljava/lang/String;
  
