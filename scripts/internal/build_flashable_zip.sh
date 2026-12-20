@@ -582,9 +582,9 @@ PRINT_HEADER()
     echo    'ui_print(" ");'
     echo    'ui_print("****************************************************");'
     echo -n 'ui_print("'
-    echo -n "Welcome to EternalOne 8.5 ($ROM_VERSION) for $TARGET_NAME!"
+    echo -n "Welcome to EternalOne 9.0 ($ROM_VERSION) for $TARGET_NAME!"
     echo    '");'
-    echo    'ui_print("EternalOne 8.5 (based on ExtremeROM/UN1CA)");'
+    echo    'ui_print("EternalOne 9.0 (based on ExtremeROM/UN1CA)");'
     echo    'ui_print("Initial UN1CA build system coded by salvo_giangri @XDAforums");'
     echo    'ui_print("Special thanks to all ExtremeROM Maintainers, Contribuitors and Testers");'
     echo    'ui_print("****************************************************");'
@@ -644,8 +644,11 @@ while IFS= read -r f; do
 done < <(find "$WORK_DIR" -maxdepth 1 -type d)
 LOG_STEP_OUT
 
-# shellcheck disable=SC2046
-wait $(jobs -p) || exit 1
+for _pid in $(jobs -p); do
+    wait "$_pid" || exit 1
+done
+
+[ -f "$TMP_DIR/system.img" ] || { LOGE "system.img is missing!"; exit 1; }
 
 if [ "$TARGET_SUPER_PARTITION_SIZE" -ne 0 ]; then
     LOG "- Building unsparse_super_empty.img"
@@ -674,8 +677,9 @@ while IFS= read -r f; do
     ) &
 done < <(find "$TMP_DIR" -maxdepth 1 -type f -name "*.img")
 
-# shellcheck disable=SC2046
-wait $(jobs -p) || exit 1
+for _pid in $(jobs -p); do
+    wait "$_pid" || exit 1
+done
 
 if [ -d "$WORK_DIR/kernel" ]; then
     while IFS= read -r f; do
@@ -689,6 +693,8 @@ if [ -f "$WORK_DIR/up_param.bin" ]; then
     LOG "- Copying up_param.bin"
     cp -fa "$WORK_DIR/up_param.bin" "$TMP_DIR/up_param.bin"
 fi
+
+[ -f "$TMP_DIR/system.new.dat.br" ] || { LOGE "system.new.dat.br is missing!"; exit 1; }
 
 LOG "- Generating updater-script"
 GENERATE_UPDATER_SCRIPT
