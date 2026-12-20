@@ -190,3 +190,13 @@ SET_PROP "odm" "ro.product.odm.device" "e3q"
 # Fix Samsung One UI 8.5 ACodec::reconfigEncoder4OtherApps FORTIFY crash (fread 512 into 255-byte buffer)
 HEX_PATCH "$WORK_DIR/system/system/lib64/libstagefright.so" \
     "e04300912100805202408052e30314aae41f8052" "e043009121008052c21f8052e30314aae41f8052"
+# Fix com_android_bt APEX namespace lookup for libvkmanager.so / vaultkeeper / libhidlbase
+PATCHELF="$SRC_DIR/out/tools/bin/patchelf"
+[ ! -x "$PATCHELF" ] && PATCHELF="$(command -v patchelf 2>/dev/null || true)"
+if [ -n "$PATCHELF" ]; then
+    for lib in libvkmanager.so vendor.samsung.hardware.security.vaultkeeper@2.0.so libhidlbase.so; do
+        if [ -f "$WORK_DIR/system/system/lib64/$lib" ]; then
+            "$PATCHELF" --set-rpath /system/lib64 "$WORK_DIR/system/system/lib64/$lib"
+        fi
+    done
+fi
