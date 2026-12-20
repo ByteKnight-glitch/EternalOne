@@ -78,7 +78,7 @@
 +.end method
 +
  .method public static hasLauncherEntry(Lcom/android/internal/pm/parsing/pkg/ParsedPackage;)Z
-     .locals 6
+     .locals 0
  
 @@ -22501,7 +22553,9 @@
  
