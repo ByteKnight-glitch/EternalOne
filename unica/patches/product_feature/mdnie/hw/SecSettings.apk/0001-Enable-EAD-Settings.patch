@@ -17,10 +17,10 @@ Signed-off-by: ExtremeXT <75576145+ExtremeXT@users.noreply.github.com>
  .../SecEADPreferenceController.smali          |   2 +-
  9 files changed, 487 insertions(+), 233 deletions(-)
 
-diff --git a/smali_classes4/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali b/smali_classes4/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
+diff --git a/smali_classes3/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali b/smali_classes3/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
 index c7adea3a..6b97c1de 100644
---- a/smali_classes4/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
-+++ b/smali_classes4/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
+--- a/smali_classes3/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
++++ b/smali_classes3/com/samsung/android/settings/bixby/target/DisplayColorResetAction.smali
 @@ -5,332 +5,376 @@
  
  # virtual methods
@@ -603,10 +603,10 @@ index c7adea3a..6b97c1de 100644
 -    return-object p0
 +    return-object v0
  .end method
-diff --git a/smali_classes4/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali b/smali_classes4/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
+diff --git a/smali_classes3/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali b/smali_classes3/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
 index 11896386..8b43a689 100644
---- a/smali_classes4/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
-+++ b/smali_classes4/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
+--- a/smali_classes3/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
++++ b/smali_classes3/com/samsung/android/settings/bixby/target/WhiteBalanceAction.smali
 @@ -225,7 +225,7 @@
  .end method
  
@@ -700,10 +700,10 @@ index 11896386..8b43a689 100644
      new-instance v0, Landroid/os/Bundle;
  
      invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
-diff --git a/smali_classes4/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali b/smali_classes4/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
+diff --git a/smali_classes3/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali b/smali_classes3/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
 index c925c990..0f75750f 100644
---- a/smali_classes4/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
-+++ b/smali_classes4/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
+--- a/smali_classes3/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
++++ b/smali_classes3/com/samsung/android/settings/bixbyroutinehandler/BixbyRoutineActionHandler.smali
 @@ -3240,9 +3240,9 @@
      goto :goto_2
  
@@ -716,10 +716,10 @@ index c925c990..0f75750f 100644
  
      :pswitch_3
      invoke-static {p1}, Lcom/samsung/android/settings/Rune;->supportPocketMode(Landroid/content/Context;)Z
-diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview$3.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview$3.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/NewModePreview$3.smali b/smali_classes3/com/samsung/android/settings/display/NewModePreview$3.smali
 index 1e74d4cb..845d7fc9 100644
---- a/smali_classes4/com/samsung/android/settings/display/NewModePreview$3.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview$3.smali
+--- a/smali_classes3/com/samsung/android/settings/display/NewModePreview$3.smali
++++ b/smali_classes3/com/samsung/android/settings/display/NewModePreview$3.smali
 @@ -24,7 +24,7 @@
  
  # virtual methods
@@ -818,10 +818,10 @@ index 1e74d4cb..845d7fc9 100644
      invoke-virtual {v0, v2}, Landroid/app/AlertDialog$Builder;->setMessage(I)Landroid/app/AlertDialog$Builder;
  
      move-result-object v0
-diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview$6.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview$6.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/NewModePreview$6.smali b/smali_classes3/com/samsung/android/settings/display/NewModePreview$6.smali
 index de6b0cc9..2e281c3e 100644
---- a/smali_classes4/com/samsung/android/settings/display/NewModePreview$6.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview$6.smali
+--- a/smali_classes3/com/samsung/android/settings/display/NewModePreview$6.smali
++++ b/smali_classes3/com/samsung/android/settings/display/NewModePreview$6.smali
 @@ -24,7 +24,7 @@
  
  # virtual methods
@@ -914,10 +914,10 @@ index de6b0cc9..2e281c3e 100644
      invoke-interface {p1}, Landroid/content/DialogInterface;->dismiss()V
  
      return-void
-diff --git a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
 index bafa52a9..13c4084c 100644
---- a/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/NewModePreview.smali
+--- a/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
++++ b/smali_classes3/com/samsung/android/settings/display/NewModePreview.smali
 @@ -1696,6 +1696,22 @@
  
      move-result-object v0
@@ -1172,10 +1172,10 @@ index 3bf5e9b7..df0e9632 100644
      return-object p0
  .end method
  
-diff --git a/smali_classes4/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali b/smali_classes4/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali b/smali_classes3/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
 index 6098b57a..1b391704 100644
---- a/smali_classes4/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
+--- a/smali_classes3/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
++++ b/smali_classes3/com/samsung/android/settings/display/SecAdaptiveDisplaySettings.smali
 @@ -1846,6 +1846,16 @@
  
      sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
@@ -1216,10 +1216,10 @@ index 6098b57a..1b391704 100644
      iget-boolean v0, p0, Lcom/samsung/android/settings/display/SecAdaptiveDisplaySettings;->mIsSupportAdvancedWhiteBalance:Z
  
      if-eqz v0, :cond_2
-diff --git a/smali_classes4/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali b/smali_classes4/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali b/smali_classes3/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
 index 164ee2e5..1f3ad504 100644
---- a/smali_classes4/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
+--- a/smali_classes3/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/display/controller/SecEADPreferenceController.smali
 @@ -159,7 +159,7 @@
  
      sget-object p0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;

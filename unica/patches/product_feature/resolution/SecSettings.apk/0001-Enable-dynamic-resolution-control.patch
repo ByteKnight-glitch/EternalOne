@@ -19,10 +19,10 @@ Change-Id: I33598681e603780eb99507b1926ed922636d9462
  .../eternal/provider/items/DisplayItem.smali  | 1669 +++++++++--------
  12 files changed, 2239 insertions(+), 1464 deletions(-)
 
-diff --git a/smali_classes2/com/android/settings/DisplaySettings$3.smali b/smali_classes2/com/android/settings/DisplaySettings$3.smali
+diff --git a/smali/com/android/settings/DisplaySettings$3.smali b/smali/com/android/settings/DisplaySettings$3.smali
 index c436cd8c..6e721bcb 100644
---- a/smali_classes2/com/android/settings/DisplaySettings$3.smali
-+++ b/smali_classes2/com/android/settings/DisplaySettings$3.smali
+--- a/smali/com/android/settings/DisplaySettings$3.smali
++++ b/smali/com/android/settings/DisplaySettings$3.smali
 @@ -13,6 +13,30 @@
  
      sget-object v0, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
@@ -54,10 +54,10 @@ index c436cd8c..6e721bcb 100644
      invoke-static {p1}, Lcom/samsung/android/settings/display/SecDisplayUtils;->getScreenZoomInfo(Landroid/content/Context;)[I
  
      move-result-object v0
-diff --git a/smali_classes2/com/android/settings/DisplaySettings$4.smali b/smali_classes2/com/android/settings/DisplaySettings$4.smali
+diff --git a/smali/com/android/settings/DisplaySettings$4.smali b/smali/com/android/settings/DisplaySettings$4.smali
 index 5f868d9a..49dc7477 100644
---- a/smali_classes2/com/android/settings/DisplaySettings$4.smali
-+++ b/smali_classes2/com/android/settings/DisplaySettings$4.smali
+--- a/smali/com/android/settings/DisplaySettings$4.smali
++++ b/smali/com/android/settings/DisplaySettings$4.smali
 @@ -31,6 +31,18 @@
  
      invoke-static {v6, v7, v8}, Landroid/provider/Settings$System;->putInt(Landroid/content/ContentResolver;Ljava/lang/String;I)Z
@@ -682,10 +682,10 @@ index 7d3b5e35..2e756275 100644
  .method public static m(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
      .locals 1
  
-diff --git a/smali_classes2/com/android/settings/Utils.smali b/smali_classes2/com/android/settings/Utils.smali
+diff --git a/smali/com/android/settings/Utils.smali b/smali/com/android/settings/Utils.smali
 index 41d1e99d..8ec6ab33 100644
---- a/smali_classes2/com/android/settings/Utils.smali
-+++ b/smali_classes2/com/android/settings/Utils.smali
+--- a/smali/com/android/settings/Utils.smali
++++ b/smali/com/android/settings/Utils.smali
 @@ -4500,36 +4500,34 @@
  .end method
  
@@ -934,10 +934,10 @@ index 41d1e99d..8ec6ab33 100644
  .end method
  
  .method public static isGuestMode(Landroid/content/Context;)Z
-diff --git a/smali_classes4/com/samsung/android/settings/display/ScreenResolutionFragment.smali b/smali_classes4/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
 index 69cc7e40..496f8638 100644
---- a/smali_classes4/com/samsung/android/settings/display/ScreenResolutionFragment.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/ScreenResolutionFragment.smali
+--- a/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
++++ b/smali_classes3/com/samsung/android/settings/display/ScreenResolutionFragment.smali
 @@ -24,6 +24,8 @@
  
  .field public mScreenChangeState:Z
@@ -1083,10 +1083,10 @@ index 69cc7e40..496f8638 100644
      :goto_0
      invoke-super {p0, p1}, Landroidx/fragment/app/Fragment;->onViewStateRestored(Landroid/os/Bundle;)V
  
-diff --git a/smali_classes4/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali b/smali_classes4/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali b/smali_classes3/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
 index df7c6383..6fa023d5 100644
---- a/smali_classes4/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
+--- a/smali_classes3/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
++++ b/smali_classes3/com/samsung/android/settings/display/ScreenZoomSettingsReceiver.smali
 @@ -112,9 +112,9 @@
      return-void
  
@@ -1220,10 +1220,10 @@ index df7c6383..6fa023d5 100644
 +        0x3f800000    # 1.0f
 +    .end array-data
  .end method
-diff --git a/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali b/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
 index 28e10272..ee4a7723 100644
---- a/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/SecDisplayUtils.smali
+--- a/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
++++ b/smali_classes3/com/samsung/android/settings/display/SecDisplayUtils.smali
 @@ -1967,6 +1967,14 @@
  
      move-result v7
@@ -1717,10 +1717,10 @@ index 28e10272..ee4a7723 100644
  .method public static updateDeXTimeoutPreferenceDescription(Landroid/content/Context;J)Ljava/lang/String;
      .locals 5
  
-diff --git a/smali_classes4/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali b/smali_classes4/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali b/smali_classes3/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
 index a13e2611..e9314ae6 100644
---- a/smali_classes4/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
+--- a/smali_classes3/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
++++ b/smali_classes3/com/samsung/android/settings/display/SecScreenZoomPreferenceFragment.smali
 @@ -155,33 +155,35 @@
  
      move-object/from16 v2, p3
@@ -3512,10 +3512,10 @@ index a13e2611..e9314ae6 100644
  .end method
  
  .method public final getHierarchicalParentFragment(Landroid/content/Context;)Ljava/lang/String;
-diff --git a/smali_classes4/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali b/smali_classes4/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali b/smali_classes3/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
 index 1059e521..0fed25a2 100644
---- a/smali_classes4/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
+--- a/smali_classes3/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/display/controller/EasyModePreferenceController.smali
 @@ -102,9 +102,9 @@
  .method public final updateEasyModeState(Z)V
      .locals 4
@@ -3637,10 +3637,10 @@ index 1059e521..0fed25a2 100644
      sget-object p1, Lcom/samsung/android/settings/display/SecDisplayUtils;->mPreviewFontFile:Ljava/io/File;
  
      sget-object p1, Lcom/samsung/android/settings/Rune;->COMMON_CONFIG_PACKAGE_NAME_SMART_MANAGER:Ljava/lang/String;
-diff --git a/smali_classes4/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali b/smali_classes4/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali b/smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
 index 140c2212..5b6c99fb 100644
---- a/smali_classes4/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
+--- a/smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
++++ b/smali_classes3/com/samsung/android/settings/display/controller/ScreenResolutionPreferenceController.smali
 @@ -99,11 +99,36 @@
  .end method
  
@@ -3681,10 +3681,10 @@ index 140c2212..5b6c99fb 100644
  
      return p0
  .end method
-diff --git a/smali_classes4/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali b/smali_classes4/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
+diff --git a/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali b/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
 index 5b3e0fd9..17abb408 100644
---- a/smali_classes4/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
-+++ b/smali_classes4/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
+--- a/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
++++ b/smali_classes3/com/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController.smali
 @@ -510,11 +510,36 @@
  .end method
  
@@ -3747,10 +3747,10 @@ index 5b3e0fd9..17abb408 100644
  
      invoke-virtual {p0}, Lcom/samsung/android/settings/display/controller/SecScreenResolutionSingleChoiceController;->getSelectedValue()Ljava/lang/String;
  
-diff --git a/smali_classes4/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali b/smali_classes4/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
+diff --git a/smali_classes3/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali b/smali_classes3/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
 index 1ba7ca0c..eb1f6211 100644
---- a/smali_classes4/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
-+++ b/smali_classes4/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
+--- a/smali_classes3/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
++++ b/smali_classes3/com/samsung/android/settings/eternal/provider/items/DisplayItem.smali
 @@ -58,6 +58,86 @@
      return-object p0
  .end method

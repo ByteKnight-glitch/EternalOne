@@ -9,8 +9,8 @@
  
      sput-boolean v2, Lcom/android/settings/Utils;->SPF_SupportInstantHotspot:Z
  
---- a/smali_classes2/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458504096 -0300
-+++ b/smali_classes2/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458555296 -0300
+--- a/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458504096 -0300
++++ b/smali_classes4/com/samsung/android/settings/wifi/mobileap/utils/WifiApFrameworkUtils.smali	2026-12-08 07:36:22.458555296 -0300
 @@ -641,7 +641,7 @@
  
      move-result v0

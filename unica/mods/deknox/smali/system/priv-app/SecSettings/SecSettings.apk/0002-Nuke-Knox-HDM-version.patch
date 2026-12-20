@@ -1,5 +1,5 @@
---- a/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628799807 -0300
-+++ b/smali_classes4/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628835107 -0300
+--- a/smali_classes3/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628799807 -0300
++++ b/smali_classes3/com/samsung/android/knox/hdm/HdmManager.smali	2026-12-08 07:34:44.628835107 -0300
 @@ -35,7 +35,7 @@
  .end method
  

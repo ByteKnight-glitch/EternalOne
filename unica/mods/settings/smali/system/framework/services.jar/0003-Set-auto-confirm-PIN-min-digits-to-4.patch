@@ -1,5 +1,5 @@
---- a/smali/com/android/server/locksettings/SyntheticPasswordManager.smali	2026-12-08 07:20:02.922699752 -0300
-+++ b/smali/com/android/server/locksettings/SyntheticPasswordManager.smali	2026-12-08 07:20:02.922846452 -0300
+--- a/smali_classes2/com/android/server/locksettings/SyntheticPasswordManager.smali	2026-12-08 07:20:02.922699752 -0300
++++ b/smali_classes2/com/android/server/locksettings/SyntheticPasswordManager.smali	2026-12-08 07:20:02.922846452 -0300
 @@ -694,7 +694,7 @@
  
      if-eqz v12, :cond_1

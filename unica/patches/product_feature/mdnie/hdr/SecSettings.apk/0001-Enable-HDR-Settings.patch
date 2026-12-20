@@ -689,10 +689,10 @@ index 00000000..5fb99c3b
 +
 +    return-object p0
 +.end method
-diff --git a/smali_classes4/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali b/smali_classes4/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
+diff --git a/smali_classes3/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali b/smali_classes3/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
 index b31e5875..224c9bea 100644
---- a/smali_classes4/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
-+++ b/smali_classes4/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
+--- a/smali_classes3/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
++++ b/smali_classes3/com/samsung/android/settings/eternal/provider/items/AdvancedFeatureItem.smali
 @@ -922,18 +922,10 @@
  
      sget-object v0, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
