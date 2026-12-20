@@ -31,11 +31,6 @@ if [[ "$FSTAB" == *"fstab.exynos9825" ]]; then
         sed -i '/<name>android\.hardware\.gnss<\/name>/,/<\/hal>/ s/<version>2\.0<\/version>/<version>2.1<\/version>/' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
         sed -i '/<name>vendor\.samsung\.hardware\.gnss<\/name>/,/<\/hal>/ s/<version>2\.0<\/version>/<version>2.1<\/version>/' "$WORK_DIR/vendor/etc/vintf/manifest.xml"
     fi
-    # Replace stock Android 12 exynos9825 HWC/gralloc with matching exynos9820 blobs
-    for lib in hwcomposer gralloc; do
-        cp -f "$WORK_DIR/vendor/lib/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib/hw/${lib}.exynos9825.so"
-        cp -f "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9825.so"
-    done
     sed -i 's|/dev/block/by-name/|/dev/block/platform/13d60000.ufs/by-name/|g' "$FSTAB"
     if [ -f "$WORK_DIR/vendor/etc/init/init.exynos9825.rc" ] && ! grep -q " /dev/block/by-name$" "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"; then
         sed -i '/symlink \/dev\/block\/platform\/13d60000.ufs\/by-name\/persistent/a \    symlink /dev/block/platform/13d60000.ufs/by-name /dev/block/by-name' "$WORK_DIR/vendor/etc/init/init.exynos9825.rc"

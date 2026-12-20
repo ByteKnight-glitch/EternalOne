@@ -33,7 +33,7 @@ index 838985b3..0d8fc204 100644
  
      move-result v0
  
--    const-string/jumbo v1, "ro.surface_flinger.protected_contents"
+-    const-string v1, "ro.surface_flinger.protected_contents"
 -
 -    const/4 v2, 0x0
 -

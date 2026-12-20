@@ -66,3 +66,11 @@ LOG "- Updating libteecl.so and ueventd.rc for /dev/tziwshmem"
 if [ -f "$WORK_DIR/vendor/ueventd.rc" ] && ! grep -q "/dev/tziwshmem" "$WORK_DIR/vendor/ueventd.rc"; then
     sed -i '/\/dev\/tziwsock/a /dev/tziwshmem              0666   system     system' "$WORK_DIR/vendor/ueventd.rc"
 fi
+
+# Replace stock Android 12 exynos9825 HWC/gralloc with matching exynos9820 blobs
+if [ -f "$WORK_DIR/vendor/lib64/hw/hwcomposer.exynos9820.so" ]; then
+    for lib in hwcomposer gralloc; do
+        cp -f "$WORK_DIR/vendor/lib/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib/hw/${lib}.exynos9825.so"
+        cp -f "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9825.so"
+    done
+fi
