@@ -582,9 +582,9 @@ PRINT_HEADER()
     echo    'ui_print(" ");'
     echo    'ui_print("****************************************************");'
     echo -n 'ui_print("'
-    echo -n "Welcome to EternalOne 9.0 ($ROM_VERSION) for $TARGET_NAME!"
+    echo -n "Welcome to Eternal One 9.0 ($ROM_VERSION) for $TARGET_NAME!"
     echo    '");'
-    echo    'ui_print("EternalOne 9.0 (based on ExtremeROM/UN1CA)");'
+    echo    'ui_print("Eternal One 9.0 (based on ExtremeROM/UN1CA)");'
     echo    'ui_print("Initial UN1CA build system coded by salvo_giangri @XDAforums");'
     echo    'ui_print("Special thanks to all ExtremeROM Maintainers, Contribuitors and Testers");'
     echo    'ui_print("****************************************************");'
