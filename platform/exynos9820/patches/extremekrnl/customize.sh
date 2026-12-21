@@ -1,5 +1,6 @@
 # [
-EXTREMEKRNL_REPO="https://github.com/ExtremeXT/M62-backport/"
+EXTREMEKRNL_REPO="https://github.com/ByteKnight-glitch/EternalOne-Kernel-exynos9820.git"
+EXTREMEKRNL_BRANCH="oneui9"
 
 BUILD_KERNEL()
 {
@@ -22,8 +23,8 @@ SAFE_PULL_CHANGES()
     EVAL "git fetch origin"
 
     LOCAL=$(git rev-parse @)
-    REMOTE=$(git rev-parse origin/main)
-    BASE=$(git merge-base @ origin/main)
+    REMOTE=$(git rev-parse origin/$EXTREMEKRNL_BRANCH)
+    BASE=$(git merge-base @ origin/$EXTREMEKRNL_BRANCH)
 
     # Now we have three cases that we need to take care of.
     if [[ "$LOCAL" == "$REMOTE" ]]; then
@@ -53,7 +54,7 @@ REPLACE_KERNEL_BINARIES()
         fi
     else
         LOG "- Cloning ExtremeKernel"
-        EVAL "git clone "$EXTREMEKRNL_REPO" --single-branch "$KERNEL_TMP_DIR" --recurse-submodules"
+        EVAL "git clone -b "$EXTREMEKRNL_BRANCH" "$EXTREMEKRNL_REPO" --single-branch "$KERNEL_TMP_DIR" --recurse-submodules"
     fi
 
     LOG "- Running the kernel build script."
