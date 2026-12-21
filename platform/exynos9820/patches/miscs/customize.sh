@@ -204,3 +204,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libui.so" ]; then
     HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c0071ac050054" "1f8c00711f2003d5" || true
     HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5" || true
 fi
+
+# Android 17 SkiaRenderEngine: use skiaglthreaded on Mali-G76 and skip hole-punch shader priming
+SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
+SET_PROP "system" "service.sf.prime_shader_cache" "0"
