@@ -74,3 +74,9 @@ if [ -f "$WORK_DIR/vendor/lib64/hw/hwcomposer.exynos9820.so" ]; then
         cp -f "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9820.so" "$WORK_DIR/vendor/lib64/hw/${lib}.exynos9825.so"
     done
 fi
+
+# Android 17 ueventd reads /vendor/etc/ueventd.rc (legacy /vendor/ueventd.rc is ignored)
+if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
+    cp -f "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
+    SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
+fi
