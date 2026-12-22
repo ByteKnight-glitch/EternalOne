@@ -80,3 +80,8 @@ if [ -f "$WORK_DIR/vendor/ueventd.rc" ]; then
     cp -f "$WORK_DIR/vendor/ueventd.rc" "$WORK_DIR/vendor/etc/ueventd.rc"
     SET_METADATA "vendor" "etc/ueventd.rc" 0 0 644 "u:object_r:vendor_configs_file:s0"
 fi
+
+# Android 17 removed /dev/ion from plat_file_contexts; label it as ion_device in vendor_file_contexts
+if [ -f "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts" ] && ! grep -q '^/dev/ion ' "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
+    echo '/dev/ion                u:object_r:ion_device:s0' >> "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
+fi

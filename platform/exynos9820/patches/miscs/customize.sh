@@ -205,11 +205,7 @@ if [ -f "$WORK_DIR/system/system/lib64/libui.so" ]; then
     HEX_PATCH "$WORK_DIR/system/system/lib64/libui.so" "1f8c00716c000054" "1f8c00711f2003d5" || true
 fi
 
-# Android 17 SkiaRenderEngine: use skiaglthreaded on Mali-G76 and skip hole-punch shader priming
+# Android 17 graphics on Mali-G76: SurfaceFlinger uses skiaglthreaded (no shader priming), HWUI uses Vulkan
 SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
 SET_PROP "system" "service.sf.prime_shader_cache" "0"
-SET_PROP "system" "debug.hwui.renderer" "skiagl"
-SET_PROP "system" "debug.hwui.use_partial_updates" "false"
-SET_PROP "system" "ro.hwui.use_vulkan" "false"
-SET_PROP "system" "debug.renderengine.vulkan" "false"
-SET_PROP "system" "debug.renderengine.graphite" "false"
+SET_PROP "system" "ro.hwui.use_vulkan" "true"
