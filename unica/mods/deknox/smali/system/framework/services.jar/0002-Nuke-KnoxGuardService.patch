@@ -1,0 +1,15 @@
+--- a/smali/com/android/server/SystemServer.smali
++++ b/smali/com/android/server/SystemServer.smali
+@@ -10354,11 +10354,7 @@
+ 
+     invoke-virtual {v2}, Landroid/util/TimingsTraceLog;->traceEnd()V
+ 
+-    invoke-static {}, Landroid/os/FactoryTest;->isFactoryBinary()Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_3b
++    goto :cond_3b
+ 
+     const-string/jumbo v0, "StartKnoxGuard"
+ 
