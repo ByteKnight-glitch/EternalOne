@@ -1,0 +1,11 @@
+--- a/smali/j5/q4.smali
++++ b/smali/j5/q4.smali
+@@ -789,6 +789,8 @@
+ .method private w([I)[I
+     .locals 3
+ 
++    if-eqz p1, :cond_0
++
+     const/4 p0, 0x0
+ 
+     :goto_0

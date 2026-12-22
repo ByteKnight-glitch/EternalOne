@@ -152,7 +152,8 @@ ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libFaceService.so" 0 0
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsecfr_engine.so" 0 0 644 "u:object_r:system_lib_file:s0"
 ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/libsecfr_model.so" 0 0 644 "u:object_r:system_lib_file:s0"
 
-ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:vendor_file:s0"
+ADD_TO_WORK_DIR "$TARGET_FIRMWARE" "system" "system/lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:system_lib_file:s0"
+cp -f "$WORK_DIR/system/system/lib64/android.hardware.biometrics.face@1.0.so" "$WORK_DIR/vendor/lib64/android.hardware.biometrics.face@1.0.so"
 SET_METADATA "vendor" "lib64/android.hardware.biometrics.face@1.0.so" 0 0 644 "u:object_r:vendor_file:s0"
 
 # Exynos 9820/9825 uses Keymaster 4.0 (no IRemotelyProvisionedComponent / RKPD).
@@ -209,3 +210,16 @@ fi
 SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
 SET_PROP "system" "service.sf.prime_shader_cache" "0"
 SET_PROP "system" "ro.hwui.use_vulkan" "true"
+
+# Persist Bluetooth VaultKeeper key in /data/misc/bluedroid/.bt_vk_key via libvkmanager.so shim
+if [ -f "$WORK_DIR/system/system/lib64/libvkmanager.so" ] && [ -f "$SRC_DIR/platform/exynos9820/patches/miscs/bt_vk_shim/libvkmanager.so" ]; then
+    LOG "- Installing Bluetooth VaultKeeper persistence shim (libvkmanager.so)"
+    mv -f "$WORK_DIR/system/system/lib64/libvkmanager.so" "$WORK_DIR/system/system/lib64/libvkmanager_real.so"
+    if [ -n "$PATCHELF" ]; then
+        "$PATCHELF" --set-soname libvkmanager_real.so "$WORK_DIR/system/system/lib64/libvkmanager_real.so"
+        "$PATCHELF" --set-rpath /system/lib64 "$WORK_DIR/system/system/lib64/libvkmanager_real.so"
+    fi
+    cp -f "$SRC_DIR/platform/exynos9820/patches/miscs/bt_vk_shim/libvkmanager.so" "$WORK_DIR/system/system/lib64/libvkmanager.so"
+    SET_METADATA "system" "system/lib64/libvkmanager_real.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    SET_METADATA "system" "system/lib64/libvkmanager.so" 0 0 644 "u:object_r:system_lib_file:s0"
+fi
