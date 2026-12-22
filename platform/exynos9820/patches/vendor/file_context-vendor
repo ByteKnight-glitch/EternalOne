@@ -143,7 +143,6 @@
 /vendor/lib64/libdatamod\.so u:object_r:vendor_file:s0
 /vendor/lib64/libdrmresource-v33\.so u:object_r:vendor_file:s0
 /vendor/lib64/libengmode_client\.so u:object_r:vendor_file:s0
-/vendor/lib64/libengmode_server\.so u:object_r:vendor_file:s0
 /vendor/lib64/libengmode_tlc\.so u:object_r:vendor_file:s0
 /vendor/lib64/libengmode15\.so u:object_r:vendor_file:s0
 /vendor/lib64/libexynosdisplay\.so u:object_r:vendor_file:s0
