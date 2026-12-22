@@ -208,3 +208,8 @@ fi
 # Android 17 SkiaRenderEngine: use skiaglthreaded on Mali-G76 and skip hole-punch shader priming
 SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
 SET_PROP "system" "service.sf.prime_shader_cache" "0"
+SET_PROP "system" "debug.hwui.renderer" "skiagl"
+SET_PROP "system" "debug.hwui.use_partial_updates" "false"
+SET_PROP "system" "ro.hwui.use_vulkan" "false"
+SET_PROP "system" "debug.renderengine.vulkan" "false"
+SET_PROP "system" "debug.renderengine.graphite" "false"
