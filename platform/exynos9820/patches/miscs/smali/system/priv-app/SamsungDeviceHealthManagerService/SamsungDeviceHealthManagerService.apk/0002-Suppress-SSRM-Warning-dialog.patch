@@ -1,0 +1,11 @@
+--- a/smali/com/sec/android/sdhms/settings/k.smali
++++ b/smali/com/sec/android/sdhms/settings/k.smali
+@@ -743,7 +743,7 @@
+     invoke-static {v0, p2}, Ln5/o0;->b(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     :goto_3
+-    if-eqz p2, :cond_6
++    goto :cond_6
+ 
+     new-instance v0, Landroid/os/Handler;
+ 
