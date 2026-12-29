@@ -117,8 +117,10 @@ done
 # shellcheck disable=SC2046
 wait $(jobs -p) || exit 1
 
-LOG "- Decompiling SamsungCamera" # To fool build system into recompiling + signing it at the end
-DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+if [[ "$TARGET_CODENAME" == "beyond2lte" || "$TARGET_CODENAME" == "beyondx" ]]; then
+   LOG "- Decompiling SamsungCamera for cutout assets"
+   DECODE_APK "system" "system/priv-app/SamsungCamera/SamsungCamera.apk"
+fi
 
 if [[ "$TARGET_CODENAME" == "beyond2lte" ]]; then
    LOG "- Adding stock cutout assets"

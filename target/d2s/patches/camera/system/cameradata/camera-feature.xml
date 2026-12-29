@@ -32,10 +32,14 @@
     <local name="BACK_CAMERA_RESOLUTION_HIGH_RESOLUTION_1BY1" value="3024x3024"/>
 
     <!-- Back wide camera resolution -->
-    <local name="BACK_WIDE_CAMERA_RESOLUTION_FULL_RATIO" value="4608x2184"/>
-    <local name="BACK_WIDE_CAMERA_RESOLUTION_16BY9_LARGE" value="4608x2592"/>
-    <local name="BACK_WIDE_CAMERA_RESOLUTION_4BY3_LARGE" value="4608x3456"/>
-    <local name="BACK_WIDE_CAMERA_RESOLUTION_1BY1_LARGE" value="3456x3456"/>
+    <local name="BACK_WIDE_CAMERA_RESOLUTION_FULL_RATIO" value="4032x1908"/>
+    <local name="BACK_WIDE_CAMERA_RESOLUTION_16BY9_LARGE" value="4032x2268"/>
+    <local name="BACK_WIDE_CAMERA_RESOLUTION_4BY3_LARGE" value="4032x3024"/>
+    <local name="BACK_WIDE_CAMERA_RESOLUTION_1BY1_LARGE" value="3024x3024"/>
+    <local name="BACK_TELE_CAMERA_RESOLUTION_FULL_RATIO" value="4032x1908"/>
+    <local name="BACK_TELE_CAMERA_RESOLUTION_16BY9_LARGE" value="4032x2268"/>
+    <local name="BACK_TELE_CAMERA_RESOLUTION_4BY3_LARGE" value="4032x3024"/>
+    <local name="BACK_TELE_CAMERA_RESOLUTION_1BY1_LARGE" value="3024x3024"/>
 
     <!-- Back Camera Second picture resolution -->
     <local name="BACK_CAMERA_SECOND_PICTURE_RESOLUTION_FULL_RATIO" value="4608x2184"/>
@@ -110,15 +114,12 @@
     <local name="SUPPORT_BACK_DUAL_PORTRAIT" value="true"/>
     <local name="SUPPORT_BACK_WIDE_NORMAL_DUAL_PORTRAIT" value="true"/>
     <local name="SUPPORT_BACK_TOF_PORTRAIT" value="true"/>
-    <local name="SUPPORT_SEAMLESS_ZOOM" value="true"/>
+    <local name="SUPPORT_SEAMLESS_ZOOM" value="false"/>
     <local name="SUPPORT_WIDE_LENS_CORRECTION" value="true"/>
     <local name="BACK_WIDE_CAMERA_ID" value="2"/>
     <local name="BACK_TELE_CAMERA_ID" value="52"/>
-    <local name="BACK_TELE_CAMERA_ZOOM_LEVEL" value="3.0"/>
-    <local name="DIGITAL_ZOOM_SHORTCUT_LIST" value="5.0, 10.0"/>
-    <local name="SUPPORT_BACK_SECOND_TELE_CAMERA" value="true"/>
-    <local name="BACK_SECOND_TELE_CAMERA_ID" value="52"/>
-    <local name="BACK_SECOND_TELE_CAMERA_ZOOM_LEVEL" value="5.0"/>
+    <local name="BACK_TELE_CAMERA_ZOOM_LEVEL" value="2.0"/>
+    <local name="DIGITAL_ZOOM_SHORTCUT_LIST" value="4.0, 10.0"/>
 
     <!-- Front dynamic FOV features -->
     <local name="FRONT_DYNAMIC_FOV_CAMERA_ID" value="3"/>
@@ -239,7 +240,6 @@
     <local name="SUPPORT_POST_PICTURE_PROCESSING" value="true"/>
     <local name="SUPPORT_POST_PROCESSING_MOTION_PHOTO" value="true"/>
     <local name="SUPPORT_POST_PROCESSING_NIGHT_SHOT" value="true"/>
-    <local name="SUPPORT_POST_PROCESSING_MAX_NIGHT_SHOT" value="true"/>
 
     <local name="SUPPORT_DISPLAY_FRAME_RATE_60HZ" value="true"/>
     <local name="SUPPORT_NIGHT_CIRCLE_SCREEN_FLASH" value="true"/>
