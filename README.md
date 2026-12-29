@@ -24,7 +24,7 @@
 ## Credits & Attribution
 Eternal One is built upon and would not be possible without the work of:
 - **[ExtremeROM](https://github.com/ExtremeXT/ExtremeROM)** by **@ExtremeXT** and all ExtremeROM maintainers/contributors
-- **[EternityROM](https://github.com/ByteKnight-glitch/EternalOne)** base & Exynos 9820/9825 port work
+- **EternityROM** project & contributors (upstream base)
 - **[UN1CA](https://github.com/salvogiangri/UN1CA)** build system by **@salvogiangri**
 - **[sidex15/KernelSU-Next](https://github.com/sidex15/KernelSU-Next)** & **KernelSU-Next** contributors
 
