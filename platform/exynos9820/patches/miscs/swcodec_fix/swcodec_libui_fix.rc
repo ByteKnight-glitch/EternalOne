@@ -1,0 +1,2 @@
+on post-fs-data
+    mount none /system/lib64/libui_swcodec.so /apex/com.android.media.swcodec/lib64/libui.so bind

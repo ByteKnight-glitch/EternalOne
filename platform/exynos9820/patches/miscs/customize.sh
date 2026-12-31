@@ -226,3 +226,12 @@ if [ -f "$WORK_DIR/system/system/lib64/libvkmanager.so" ] && [ -f "$SRC_DIR/plat
     SET_METADATA "system" "system/lib64/libvkmanager_real.so" 0 0 644 "u:object_r:system_lib_file:s0"
     SET_METADATA "system" "system/lib64/libvkmanager.so" 0 0 644 "u:object_r:system_lib_file:s0"
 fi
+
+# Patch mediaswcodec APEX libui.so Gralloc2Mapper API 37 guard via init bind-mount (fixes video recording)
+if [ -f "$SRC_DIR/platform/exynos9820/patches/miscs/swcodec_fix/libui_swcodec.so" ]; then
+    LOG "- Installing mediaswcodec APEX libui.so Gralloc2Mapper fix"
+    cp -f "$SRC_DIR/platform/exynos9820/patches/miscs/swcodec_fix/libui_swcodec.so" "$WORK_DIR/system/system/lib64/libui_swcodec.so"
+    SET_METADATA "system" "system/lib64/libui_swcodec.so" 0 0 644 "u:object_r:system_lib_file:s0"
+    cp -f "$SRC_DIR/platform/exynos9820/patches/miscs/swcodec_fix/swcodec_libui_fix.rc" "$WORK_DIR/system/system/etc/init/swcodec_libui_fix.rc"
+    SET_METADATA "system" "system/etc/init/swcodec_libui_fix.rc" 0 0 644 "u:object_r:system_file:s0"
+fi
