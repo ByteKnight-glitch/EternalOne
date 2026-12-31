@@ -1,0 +1,5 @@
+service face_cam_helper /system/bin/face_cam_helper
+    class late_start
+    user shell
+    group camera system
+    seclabel u:r:shell:s0

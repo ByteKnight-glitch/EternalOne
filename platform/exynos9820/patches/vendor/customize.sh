@@ -85,3 +85,19 @@ fi
 if [ -f "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts" ] && ! grep -q '^/dev/ion ' "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"; then
     echo '/dev/ion                u:object_r:ion_device:s0' >> "$WORK_DIR/vendor/etc/selinux/vendor_file_contexts"
 fi
+
+# Eternal One 9.0: TEEGRIS 3.1 FaceBridge + face_cam_helper (Stage 3)
+if [ -f "$SRC_DIR/platform/exynos9820/face_bridge/libFaceService.so" ]; then
+    LOG_STEP_IN "- Installing TEEGRIS 3.1 FaceBridge & face_cam_helper"
+    cp -f "$SRC_DIR/platform/exynos9820/face_bridge/libFaceService.so" "$WORK_DIR/vendor/lib64/libFaceService.so"
+    SET_METADATA "vendor" "lib64/libFaceService.so" 0 0 644 "u:object_r:same_process_hal_file:s0"
+    if [ -f "$SRC_DIR/platform/exynos9820/face_bridge/face_cam_helper" ]; then
+        cp -f "$SRC_DIR/platform/exynos9820/face_bridge/face_cam_helper" "$WORK_DIR/system/system/bin/face_cam_helper"
+        SET_METADATA "system" "system/bin/face_cam_helper" 0 2000 755 "u:object_r:system_file:s0"
+    fi
+    if [ -f "$SRC_DIR/platform/exynos9820/face_bridge/face_cam_helper.rc" ]; then
+        cp -f "$SRC_DIR/platform/exynos9820/face_bridge/face_cam_helper.rc" "$WORK_DIR/system/system/etc/init/face_cam_helper.rc"
+        SET_METADATA "system" "system/etc/init/face_cam_helper.rc" 0 0 644 "u:object_r:system_file:s0"
+    fi
+    LOG_STEP_OUT
+fi
