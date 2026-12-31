@@ -211,6 +211,9 @@ SET_PROP "system" "debug.renderengine.backend" "skiaglthreaded"
 SET_PROP "system" "service.sf.prime_shader_cache" "0"
 SET_PROP "system" "ro.hwui.use_vulkan" "true"
 
+# Prefer hardware Exynos OMX encoders/decoders over mediaswcodec (avoids swcodec APEX libui Gralloc2Mapper abort)
+SET_PROP "system" "debug.stagefright.omx_default_rank" "0"
+
 # Persist Bluetooth VaultKeeper key in /data/misc/bluedroid/.bt_vk_key via libvkmanager.so shim
 if [ -f "$WORK_DIR/system/system/lib64/libvkmanager.so" ] && [ -f "$SRC_DIR/platform/exynos9820/patches/miscs/bt_vk_shim/libvkmanager.so" ]; then
     LOG "- Installing Bluetooth VaultKeeper persistence shim (libvkmanager.so)"
