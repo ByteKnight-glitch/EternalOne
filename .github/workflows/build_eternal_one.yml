@@ -87,20 +87,45 @@ jobs:
           source ./buildenv.sh ${{ inputs.target }}
           ./scripts/build_dependencies.sh
 
-      - name: Download source firmware
+      - name: Install samloader-rs (topjohnwu)
+        run: |
+          curl -fSL "https://github.com/topjohnwu/samloader-rs/releases/download/3.0.0/samloader-v3.0.0-linux-x86_64.zip" -o /tmp/samloader-rs.zip
+          unzip -o /tmp/samloader-rs.zip -d /tmp/samloader-rs
+          SAM_BIN=$(find /tmp/samloader-rs -type f -name "samloader*" | head -n 1)
+          sudo install -m 0755 "$SAM_BIN" /usr/local/bin/samloader-rs
+          samloader-rs --version
+
+      - name: Download source firmware (SM-S731B EUX S731BXXSBCZK3)
         run: |
           source ./buildenv.sh ${{ inputs.target }}
-          ./scripts/download_fw.sh --force --ignore-target
+          DIR="$ODIN_DIR/SM-S731B_EUX"
+          rm -rf "$DIR" && mkdir -p "$DIR"
+          samloader-rs -m SM-S731B -r EUX download -v S731BXXSBCZK3 -O "$DIR"
+          ZIP_FILE=$(find "$DIR" -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            unzip -o "$ZIP_FILE" -d "$DIR" && rm -f "$ZIP_FILE"
+          fi
+          echo -n "S731BXXSBCZK3/S731BOXMSBCZK3/S731BXXSBCZK3/S731BXXSBCZK3" > "$DIR/.downloaded"
+          ls -lh "$DIR"
 
       - name: Extract source firmware
         run: |
           source ./buildenv.sh ${{ inputs.target }}
           ./scripts/extract_fw.sh --force --ignore-target
 
-      - name: Download target firmware
+      - name: Download target firmware (SM-N975F N975FXXS9HWG9)
         run: |
           source ./buildenv.sh ${{ inputs.target }}
-          ./scripts/download_fw.sh --force --ignore-source
+          DIR="$ODIN_DIR/SM-N975F_BTU"
+          rm -rf "$DIR" && mkdir -p "$DIR"
+          samloader-rs -m SM-N975F -r EUX download -v N975FXXS9HWG9 -O "$DIR" || \
+            samloader-rs -m SM-N975F -r BTU download -v N975FXXS9HWG9 -O "$DIR"
+          ZIP_FILE=$(find "$DIR" -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            unzip -o "$ZIP_FILE" -d "$DIR" && rm -f "$ZIP_FILE"
+          fi
+          echo -n "N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9" > "$DIR/.downloaded"
+          ls -lh "$DIR"
 
       - name: Extract target firmware
         run: |
