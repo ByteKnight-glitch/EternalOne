@@ -49,13 +49,15 @@ jobs:
 
       - name: Set up build environment
         run: |
-          sudo apt update
-          DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
+          sudo apt-get update
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -yq \
             p7zip-full jq attr ccache clang ffmpeg golang \
             libbrotli-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-            libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp \
+            libzstd-dev lld protobuf-compiler webp \
             curl xxd patchelf flex bison libarchive-tools build-essential pcre2-utils
-          sudo modprobe erofs f2fs
+          DEBIAN_FRONTEND=noninteractive sudo apt-get install -yq "linux-modules-extra-$(uname -r)" || true
+          sudo modprobe erofs || true
+          sudo modprobe f2fs || true
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ -n "${{ secrets.PLATFORM_KEY_PK8 }}" ] && [ -n "${{ secrets.PLATFORM_KEY_PEM }}" ]; then
