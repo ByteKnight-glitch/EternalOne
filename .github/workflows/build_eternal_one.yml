@@ -95,36 +95,42 @@ jobs:
           sudo install -m 0755 "$SAM_BIN" /usr/local/bin/samloader-rs
           samloader-rs --version
 
-      - name: Download source firmware (SM-S731B EUX S731BXXSBCZK3)
+      - name: Download source firmware (SM-S731B EUX)
         run: |
           source ./buildenv.sh ${{ inputs.target }}
           DIR="$ODIN_DIR/SM-S731B_EUX"
           rm -rf "$DIR" && mkdir -p "$DIR"
-          samloader-rs download -m SM-S731B -r EUX -v S731BXXSBCZK3/S731BOXMSBCZK3/S731BXXSBCZK3/S731BXXSBCZK3 -d "$DIR" --force || \
-            samloader-rs download -m SM-S731B -r EUX -d "$DIR" --force
-          echo -n "S731BXXSBCZK3/S731BOXMSBCZK3/S731BXXSBCZK3/S731BXXSBCZK3" > "$DIR/.downloaded"
+          samloader-rs download -m SM-S731B -r EUX -s bl,ap,csc -d "$DIR" --force
+          PDA=$(basename "$(find "$DIR" -maxdepth 1 -name "BL_*.tar.md5" | head -n 1)" | cut -d '_' -f 2)
+          CSC=$(basename "$(find "$DIR" -maxdepth 1 -name "CSC_*.tar.md5" | head -n 1)" | cut -d '_' -f 3)
+          echo -n "${PDA}/${CSC}/${PDA}/${PDA}" > "$DIR/.downloaded"
+          echo "Detected source firmware: $(cat "$DIR/.downloaded")"
           ls -lh "$DIR"
 
       - name: Extract source firmware
         run: |
           source ./buildenv.sh ${{ inputs.target }}
           ./scripts/extract_fw.sh --force --ignore-target
+          rm -rf "$ODIN_DIR/SM-S731B_EUX"
 
-      - name: Download target firmware (SM-N975F N975FXXS9HWG9)
+      - name: Download target firmware (SM-N975F)
         run: |
           source ./buildenv.sh ${{ inputs.target }}
           DIR="$ODIN_DIR/SM-N975F_BTU"
           rm -rf "$DIR" && mkdir -p "$DIR"
-          samloader-rs download -m SM-N975F -r EUX -v N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9 -d "$DIR" --force || \
-            samloader-rs download -m SM-N975F -r BTU -v N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9 -d "$DIR" --force || \
-            samloader-rs download -m SM-N975F -r BTU -d "$DIR" --force
-          echo -n "N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9" > "$DIR/.downloaded"
+          samloader-rs download -m SM-N975F -r EUX -s bl,ap,csc -d "$DIR" --force || \
+            samloader-rs download -m SM-N975F -r BTU -s bl,ap,csc -d "$DIR" --force
+          PDA=$(basename "$(find "$DIR" -maxdepth 1 -name "BL_*.tar.md5" | head -n 1)" | cut -d '_' -f 2)
+          CSC=$(basename "$(find "$DIR" -maxdepth 1 -name "CSC_*.tar.md5" | head -n 1)" | cut -d '_' -f 3)
+          echo -n "${PDA}/${CSC}/${PDA}/${PDA}" > "$DIR/.downloaded"
+          echo "Detected target firmware: $(cat "$DIR/.downloaded")"
           ls -lh "$DIR"
 
       - name: Extract target firmware
         run: |
           source ./buildenv.sh ${{ inputs.target }}
           ./scripts/extract_fw.sh --force --ignore-source
+          rm -rf "$ODIN_DIR/SM-N975F_BTU"
 
       - name: Build Eternal One ROM
         run: |
