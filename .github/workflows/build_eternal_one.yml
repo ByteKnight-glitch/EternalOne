@@ -100,11 +100,8 @@ jobs:
           source ./buildenv.sh ${{ inputs.target }}
           DIR="$ODIN_DIR/SM-S731B_EUX"
           rm -rf "$DIR" && mkdir -p "$DIR"
-          samloader-rs -m SM-S731B -r EUX download -v S731BXXSBCZK3 -O "$DIR"
-          ZIP_FILE=$(find "$DIR" -maxdepth 1 -type f -name "*.zip" | head -n 1)
-          if [ -n "$ZIP_FILE" ]; then
-            unzip -o "$ZIP_FILE" -d "$DIR" && rm -f "$ZIP_FILE"
-          fi
+          samloader-rs download -m SM-S731B -r EUX -v S731BXXSBCZK3/S731BOXMSBCZK3/S731BXXSBCZK3/S731BXXSBCZK3 -d "$DIR" --force || \
+            samloader-rs download -m SM-S731B -r EUX -d "$DIR" --force
           echo -n "S731BXXSBCZK3/S731BOXMSBCZK3/S731BXXSBCZK3/S731BXXSBCZK3" > "$DIR/.downloaded"
           ls -lh "$DIR"
 
@@ -118,12 +115,9 @@ jobs:
           source ./buildenv.sh ${{ inputs.target }}
           DIR="$ODIN_DIR/SM-N975F_BTU"
           rm -rf "$DIR" && mkdir -p "$DIR"
-          samloader-rs -m SM-N975F -r EUX download -v N975FXXS9HWG9 -O "$DIR" || \
-            samloader-rs -m SM-N975F -r BTU download -v N975FXXS9HWG9 -O "$DIR"
-          ZIP_FILE=$(find "$DIR" -maxdepth 1 -type f -name "*.zip" | head -n 1)
-          if [ -n "$ZIP_FILE" ]; then
-            unzip -o "$ZIP_FILE" -d "$DIR" && rm -f "$ZIP_FILE"
-          fi
+          samloader-rs download -m SM-N975F -r EUX -v N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9 -d "$DIR" --force || \
+            samloader-rs download -m SM-N975F -r BTU -v N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9 -d "$DIR" --force || \
+            samloader-rs download -m SM-N975F -r BTU -d "$DIR" --force
           echo -n "N975FXXS9HWG9/N975FOXM9HWG9/N975FXXS9HWG9/N975FXXS9HWG9" > "$DIR/.downloaded"
           ls -lh "$DIR"
 
