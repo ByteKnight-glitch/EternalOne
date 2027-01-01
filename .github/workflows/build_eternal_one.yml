@@ -20,6 +20,14 @@ on:
         required: false
         default: true
         type: boolean
+      publish_release:
+        description: 'Publish built ROM ZIP as a GitHub pre-release'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -158,3 +166,26 @@ jobs:
           else
             echo "Skipping GoFile upload (disabled or GOFILE_TOKEN secret not configured)."
           fi
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.publish_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No output ROM ZIP found in out/"
+            exit 1
+          fi
+          SHORT_SHA="${GITHUB_SHA::7}"
+          TAG="eternal-one-${{ inputs.target }}-run-${GITHUB_RUN_NUMBER}"
+          SPEN_LABEL="${{ inputs.ble_spen && 'BLE S-Pen ON' || 'BLE S-Pen OFF' }}"
+          MD5=$(md5sum "$ZIP_FILE" | awk '{print $1}')
+          SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
+          NOTES=$(printf "## Eternal One 9.0 (%s) — Run #%s\n\n- **Target:** \`%s\`\n- **Commit:** \`%s\`\n- **BLE S-Pen:** %s\n- **File:** \`%s\`\n- **MD5:** \`%s\`\n- **SHA256:** \`%s\`\n" \
+            "$SPEN_LABEL" "$GITHUB_RUN_NUMBER" "${{ inputs.target }}" "$SHORT_SHA" "$SPEN_LABEL" "$(basename "$ZIP_FILE")" "$MD5" "$SHA256")
+          gh release create "$TAG" "$ZIP_FILE" \
+            --title "Eternal One 9.0 (${{ inputs.target }}) — Run #${GITHUB_RUN_NUMBER} (${SPEN_LABEL})" \
+            --notes "$NOTES" \
+            --prerelease \
+            --target "${GITHUB_SHA}"
