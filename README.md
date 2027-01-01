@@ -15,7 +15,7 @@
 - **Target Device:** Samsung Galaxy Note 10+ Exynos (`SM-N975F` / `d2s`, Exynos 9825)
 - **Kernels ([EternalOne-Kernel-exynos9820](https://github.com/ByteKnight-glitch/EternalOne-Kernel-exynos9820)):**
   - **Production (`oneui9`):** Linux `4.14.356` with Android 17 BPF backports & `sidex15/KernelSU-Next` (`legacy-susfs-v2`)
-  - **GKI 2.0 Forward-Port (`5.10-gki-research`, `r108`):** Live-booting Linux `5.10.276` GKI 2.0 with Display, GPU, Audio, Camera (`fimc-is2`/SMFC/GDC/OIS), Sensors (`SSP/BBD`), Vibration (`CS40L2X`), Wi-Fi 6, Modem, `ksmbd` Storage Share, `KernelSU-Next` + `SuSFS v2.4.0` + ThinLTO
+  - **GKI 2.0 Forward-Port (`5.10-gki-research`, [`r118`](https://github.com/ByteKnight-glitch/EternalOne-Kernel-exynos9820/releases/tag/v5.10.276-d2s-r118)):** Live-booting Linux `5.10.276` GKI 2.0 with Display, GPU, Full Audio & Clean Mic Capture (`CS47L92`/`ABOX Calliope2`), Camera (`fimc-is2`/SMFC/GDC/OIS), MFC 1080p/4K HW Video Enc/Dec & Gallery Playback, Wired & Wireless Charging, Sensors (`SSP/BBD`), Vibration (`CS40L2X`), Wi-Fi 6, Modem, `ksmbd` Storage Share, `KernelSU-Next` `dev` (`33809`) + `SuSFS v2.4.0` (AVC Log Spoofing) + ThinLTO
 - **Active Branch:** `seventeen` (One UI 9.0 / Android 17). The previous One UI 8.5 base is preserved untouched on `sixteen`.
 
 ## Highlights & Fixes
@@ -25,6 +25,7 @@
 - **Hardware Video Encoding Priority:** Enabled `debug.stagefright.omx_default_rank=0` to prioritize Exynos MFC hardware OMX encoders over software Codec2.
 - **Custom OLED Bootlogo (`up_param`):** Samsung Galaxy Note 10+ `with Galaxy AI` OLED splash (`1440p` & `1080p`) while preserving the stock Download Mode (`warning.jpg`) screen.
 - **Bluetooth Pairing Persistence (`BT_VK_SHIM`):** Custom lightweight `libvkmanager.so` shim persisting Bluetooth VaultKeeper keys across reboots without breaking `com.android.bt.apex`.
+- **GitHub Actions CI (`build_eternal_one.yml`):** Dedicated `workflow_dispatch` workflow for `d2s` with a `ble_spen` toggle (**OFF by default** to disable BLE S-Pen / Air Actions while keeping passive Wacom S-Pen active) and optional GoFile upload.
 - **Stability & DeKnox:** Rebased KnoxGuard removal (`0002-Nuke-KnoxGuardService.patch`), fixed `com.sec.android.sdhms` `SiopExpression` NPE & suppressed SSRM warning dialog, and restored stock `libengmode_server.so` to eliminate `SCREEN_OFF` system ANRs.
 
 ## Contributing / Porting to Other Devices
