@@ -1,4 +1,4 @@
 id=extremekrnl
-name=ExtremeKRNL Kernel support
-author=ExtremeXT
-description=Adds ExtremeKRNL in ROM.
+name=Eternal One Kernel support
+author=ByteKnight-glitch (based on ExtremeXT)
+description=Adds Eternal One Kernel (Exynos 9820/9825) in ROM.

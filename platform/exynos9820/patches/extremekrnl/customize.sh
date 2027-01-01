@@ -53,7 +53,7 @@ REPLACE_KERNEL_BINARIES()
             ABORT "Could not pull latest Kernel changes. If you hold local changes, please rebase to the new base. If not, cleaning the kernel_tmp_dir should suffice."
         fi
     else
-        LOG "- Cloning ExtremeKernel"
+        LOG "- Cloning Eternal One Kernel"
         EVAL "git clone -b "$EXTREMEKRNL_BRANCH" "$EXTREMEKRNL_REPO" --single-branch "$KERNEL_TMP_DIR" --recurse-submodules"
     fi
 
