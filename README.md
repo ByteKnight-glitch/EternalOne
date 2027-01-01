@@ -28,7 +28,35 @@
 - **Stability & DeKnox:** Rebased KnoxGuard removal (`0002-Nuke-KnoxGuardService.patch`), fixed `com.sec.android.sdhms` `SiopExpression` NPE & suppressed SSRM warning dialog, and restored stock `libengmode_server.so` to eliminate `SCREEN_OFF` system ANRs.
 
 ## Contributing / Porting to Other Devices
-Community device ports are welcome! Open a Pull Request against `seventeen` using the built-in [Pull Request Template](.github/pull_request_template.md) with your device's `target/<codename>/` configuration and hardware test matrix.
+Community device ports are welcome. To add support for a new phone model:
+
+1. Fork the repository and create a branch from `seventeen`.
+2. Choose the phone's exact Samsung codename, model number, and regional variant. Use a separate target directory for each codename, such as `d1`, `d1xks`, `d2s`, or `d2xks`, and for the Galaxy S10 family, `beyond1lte`, `beyond0lte`, or `beyond2lte` for S10, S10e, and S10+ respectively.
+3. Find the closest supported device that shares the same motherboard, SoC, partition layout, and hardware. Copy that target as a starting point; for example, reuse Exynos 9820 configuration for compatible S10/Note 10-family variants.
+4. Add a folder at `target/<codename>/` and update `config.sh` and `sff.sh` with the new model-specific values:
+
+```text
+target/<codename>/
+├── config.sh             # Required: model, platform, firmware, partitions, and features
+├── sff.sh                # Required: Samsung Floating Features
+├── postinstall.edify     # Optional: custom flashable-zip post-install actions
+├── debloat.sh            # Optional: device-specific app debloat list
+├── overlay/              # Optional: model-specific resource overlays
+└── patches/              # Optional: model-specific patches and modules
+```
+
+Do not assume that a shared motherboard or SoC means every variant can use identical files. Confirm regional firmware, model assertions, display cutout, NFC, fingerprint, charging, cameras, and other hardware separately.
+
+5. Add or reuse platform support under `platform/<platform>/` only when the target SoC is not already supported. Keep existing target folders and the `sixteen` branch unchanged.
+6. Select the target and build it from the repository root:
+
+```bash
+source buildenv.sh <codename>
+m
+```
+
+7. Test the ROM on real hardware and complete the hardware test matrix for boot, display, touch, biometrics, network, audio, camera, sensors, USB, and applicable model-specific features.
+8. Open a Pull Request against `seventeen` and complete the built-in [Pull Request Template](.github/pull_request_template.md). Include the target configuration, build and kernel details, shared-board relationship, known issues, and hardware test matrix.
 
 ## Credits & Attribution
 Eternal One is built upon and would not be possible without the work of:
