@@ -167,10 +167,9 @@ jobs:
             echo "Skipping GoFile upload (disabled or GOFILE_TOKEN secret not configured)."
           fi
 
-      - name: Publish GitHub Release
+      - name: Prepare GitHub Release assets
+        id: release_prep
         if: ${{ inputs.publish_release }}
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
@@ -180,12 +179,47 @@ jobs:
           SHORT_SHA="${GITHUB_SHA::7}"
           TAG="eternal-one-${{ inputs.target }}-run-${GITHUB_RUN_NUMBER}"
           SPEN_LABEL="${{ inputs.ble_spen && 'BLE S-Pen ON' || 'BLE S-Pen OFF' }}"
+          BASE_NAME=$(basename "$ZIP_FILE")
+          FILE_SIZE=$(stat -c%s "$ZIP_FILE")
           MD5=$(md5sum "$ZIP_FILE" | awk '{print $1}')
           SHA256=$(sha256sum "$ZIP_FILE" | awk '{print $1}')
-          NOTES=$(printf "## Eternal One 9.0 (%s) — Run #%s\n\n- **Target:** \`%s\`\n- **Commit:** \`%s\`\n- **BLE S-Pen:** %s\n- **File:** \`%s\`\n- **MD5:** \`%s\`\n- **SHA256:** \`%s\`\n" \
-            "$SPEN_LABEL" "$GITHUB_RUN_NUMBER" "${{ inputs.target }}" "$SHORT_SHA" "$SPEN_LABEL" "$(basename "$ZIP_FILE")" "$MD5" "$SHA256")
-          gh release create "$TAG" "$ZIP_FILE" \
-            --title "Eternal One 9.0 (${{ inputs.target }}) — Run #${GITHUB_RUN_NUMBER} (${SPEN_LABEL})" \
-            --notes "$NOTES" \
-            --prerelease \
-            --target "${GITHUB_SHA}"
+
+          rm -rf out/release_assets && mkdir -p out/release_assets
+          if [ "$FILE_SIZE" -gt 1992294400 ]; then
+            echo "ZIP is larger than 1900 MB ($FILE_SIZE bytes), splitting into 1900 MB parts for GitHub Releases..."
+            split -b 1900M -d -a 2 "$ZIP_FILE" "out/release_assets/${BASE_NAME}.part"
+            SPLIT_NOTE="> **Note:** File exceeded GitHub's 2 GB asset limit and was split. Rejoin with: \`cat ${BASE_NAME}.part* > ${BASE_NAME}\`"
+          else
+            cp "$ZIP_FILE" "out/release_assets/${BASE_NAME}"
+            SPLIT_NOTE=""
+          fi
+
+          {
+            echo "## Eternal One 9.0 (${SPEN_LABEL}) — Run #${GITHUB_RUN_NUMBER}"
+            echo ""
+            echo "- **Target:** \`${{ inputs.target }}\`"
+            echo "- **Commit:** \`${SHORT_SHA}\`"
+            echo "- **BLE S-Pen:** ${SPEN_LABEL}"
+            echo "- **File:** \`${BASE_NAME}\`"
+            echo "- **MD5:** \`${MD5}\`"
+            echo "- **SHA256:** \`${SHA256}\`"
+            if [ -n "$SPLIT_NOTE" ]; then
+              echo ""
+              echo "$SPLIT_NOTE"
+            fi
+          } > out/release_notes.md
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "title=Eternal One 9.0 (${{ inputs.target }}) — Run #${GITHUB_RUN_NUMBER} (${SPEN_LABEL})" >> "$GITHUB_OUTPUT"
+          ls -lh out/release_assets/
+
+      - name: Publish GitHub Release
+        if: ${{ inputs.publish_release }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_prep.outputs.tag }}
+          name: ${{ steps.release_prep.outputs.title }}
+          body_path: out/release_notes.md
+          prerelease: true
+          target_commitish: ${{ github.sha }}
+          files: out/release_assets/*
