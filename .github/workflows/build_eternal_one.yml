@@ -25,6 +25,11 @@ on:
         required: false
         default: true
         type: boolean
+      upload_gdrive:
+        description: 'Upload built ROM ZIP to Google Drive via rclone (requires RCLONE_CONFIG secret)'
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: write
@@ -223,3 +228,29 @@ jobs:
           prerelease: true
           target_commitish: ${{ github.sha }}
           files: out/release_assets/*
+
+      - name: Upload ROM ZIP to Google Drive (rclone)
+        if: ${{ inputs.upload_gdrive }}
+        env:
+          RCLONE_CONFIG_CONTENT: ${{ secrets.RCLONE_CONFIG }}
+          GDRIVE_FOLDER: ${{ secrets.GDRIVE_FOLDER }}
+        run: |
+          if [ -z "$RCLONE_CONFIG_CONTENT" ]; then
+            echo "Skipping Google Drive upload (RCLONE_CONFIG secret not configured)."
+            exit 0
+          fi
+          ZIP_FILE=$(find out -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ERROR: No output ROM ZIP found in out/"
+            exit 1
+          fi
+          if ! command -v rclone >/dev/null 2>&1; then
+            curl -fsSL https://rclone.org/install.sh | sudo bash
+          fi
+          mkdir -p "$HOME/.config/rclone"
+          printf "%s\n" "$RCLONE_CONFIG_CONTENT" > "$HOME/.config/rclone/rclone.conf"
+          DEST="gdrive:${GDRIVE_FOLDER:-EternalOne-Releases}"
+          echo "Uploading $(basename "$ZIP_FILE") to $DEST ..."
+          rclone copy "$ZIP_FILE" "$DEST" --progress --stats 30s
+          echo "Uploaded to Google Drive: $DEST/$(basename "$ZIP_FILE")"
+          rm -f "$HOME/.config/rclone/rclone.conf"
