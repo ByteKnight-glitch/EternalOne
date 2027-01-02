@@ -25,7 +25,7 @@
 - **Hardware Video Encoding Priority:** Enabled `debug.stagefright.omx_default_rank=0` to prioritize Exynos MFC hardware OMX encoders over software Codec2.
 - **Custom OLED Bootlogo (`up_param`):** Samsung Galaxy Note 10+ `with Galaxy AI` OLED splash (`1440p` & `1080p`) while preserving the stock Download Mode (`warning.jpg`) screen.
 - **Bluetooth Pairing Persistence (`BT_VK_SHIM`):** Custom lightweight `libvkmanager.so` shim persisting Bluetooth VaultKeeper keys across reboots without breaking `com.android.bt.apex`.
-- **GitHub Actions CI (`build_eternal_one.yml`):** Dedicated `workflow_dispatch` workflow for `d2s` with a `ble_spen` toggle (**OFF by default** to disable BLE S-Pen / Air Actions while keeping passive Wacom S-Pen active) and optional GoFile upload.
+- **GitHub Actions CI (`build_eternal_one.yml`):** Dedicated `workflow_dispatch` workflow for `d2s` using `samloader-rs v3.0.0`, a `ble_spen` toggle (**OFF by default** to disable BLE S-Pen / Air Actions while keeping passive Wacom S-Pen active), automatic GitHub pre-release publishing (`softprops/action-gh-release@v2` with auto-split >1900 MB), optional Google Drive upload (`rclone` via `RCLONE_CONFIG`), and optional GoFile upload.
 - **Stability & DeKnox:** Rebased KnoxGuard removal (`0002-Nuke-KnoxGuardService.patch`), fixed `com.sec.android.sdhms` `SiopExpression` NPE & suppressed SSRM warning dialog, and restored stock `libengmode_server.so` to eliminate `SCREEN_OFF` system ANRs.
 
 ## Known Issues
