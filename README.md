@@ -28,6 +28,9 @@
 - **GitHub Actions CI (`build_eternal_one.yml`):** Dedicated `workflow_dispatch` workflow for `d2s` with a `ble_spen` toggle (**OFF by default** to disable BLE S-Pen / Air Actions while keeping passive Wacom S-Pen active) and optional GoFile upload.
 - **Stability & DeKnox:** Rebased KnoxGuard removal (`0002-Nuke-KnoxGuardService.patch`), fixed `com.sec.android.sdhms` `SiopExpression` NPE & suppressed SSRM warning dialog, and restored stock `libengmode_server.so` to eliminate `SCREEN_OFF` system ANRs.
 
+## Known Issues
+- **Face Recognition (TEEGRIS Blowfish TA):** `FaceBridge` (`libFaceService.so`), `libsecfr_engine.so`, `tzdaemon`, and `face_cam_helper` connect cleanly and match the stock N975F ABI (`sec_fr_frame_info_t`, 69-byte `HAT`, `g_rotation = 270`, `pixel_format = 0`), but the proprietary Blowfish TA (`00000000-0000-0000-0000-5345435f4652`) currently exits early in `~1.5 ms` returning `ret=1, prog=0, state=0` with no error string. Ultrasonic Fingerprint (`QBT2000`) works normally.
+
 ## Contributing / Porting to Other Devices
 Community device ports are welcome. To add support for a new phone model:
 
